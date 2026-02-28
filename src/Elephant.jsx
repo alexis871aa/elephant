@@ -1,21 +1,24 @@
 import { useState } from "react";
 
-// Не используй function, используй стрелочную функцию
-export const Elephant = ({ onFinish, resetGame }) => {
-  // Всегда используй в props деструктуризацию, забудь про слово props!
+// Не используй function, используй стрелочную функцию. Так виднне + тут обычный компонент
+export const Elephant = ({ resetGame }) => {
+  // Всегда используй в props деструктуризацию (не знаешь что это гугли))) ) , забудь про слово props!
   const [weight, setWeight] = useState(100);
 
   const handleFeedHealthyFood = () => {
     setWeight(weight + 20);
-    if (weight + 20 === 200 && onFinish) {
-      onFinish();
+
+    // поменял условие смотри внимательно у тебя в компоненте Elephant нет колбека onFinish, ты передаёшь только resetGame
+    if (weight === 200 && resetGame) {
+      resetGame();
     }
   };
 
+  // с коллбеком тут таже история
   const handleFeedJunkFood = () => {
     setWeight(weight - 20);
-    if (weight - 20 === 0 && onFinish) {
-      onFinish();
+    if (weight - 20 === 0 && resetGame) {
+      resetGame();
     }
   };
 
